@@ -13,6 +13,13 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>workout-processing</string>
+		<string>audio</string>
+	</array>
 	<key>SentryDSN</key>
 	<string>$(SENTRY_DSN)</string>
 	<key>NSHealthShareUsageDescription</key>
