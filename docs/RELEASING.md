@@ -56,9 +56,12 @@ already.
 Configured in App Store Connect → WODrounds → Xcode Cloud → Manage Workflows → **Default**. It is not stored in this repo (only `ci_scripts/` is), so this is the record of how it is set up:
 
 - **Start Condition:** Branch Changes on **`release`** (this is the only condition; there is deliberately no `main` or tag trigger).
-- **Actions:** three Archive actions, one each for **iOS**, **macOS** (Build For: Any Mac) and **tvOS**, scheme **WODrounds**, Distribution Preparation = **App Store Connect**.
-- **Environment variable:** `SENTRY_DSN` (marked secret) holds the real Sentry DSN. `ci_scripts/ci_post_clone.sh` writes it into `Sentry.xcconfig` after clone. If it were unset the archive still succeeds with crash reporting off (see [SENTRY.md](SENTRY.md)).
-- **Post-Actions:** none needed (the Archive action's "App Store Connect" distribution does the upload).
+- **Environment:** Xcode **27.1**, pinned on 2026-10-16 for the iPhone Duo release (not "Latest Release").
+- **Actions:** three Archive actions, one each for **iOS**, **macOS** (Build For: Any Mac) and **tvOS**, scheme **WODrounds**, Distribution Preparation = **App Store Connect**. This uploads the builds; it does not put them in front of any tester.
+- **Environment variables (shared, secret):**
+  - `SENTRY_DSN` holds the real Sentry DSN. `ci_scripts/ci_post_clone.sh` writes it into `Sentry.xcconfig` after clone, and `ci_scripts/ci_pre_xcodebuild.sh` fails an archive without it, so no build ships with crash reporting off.
+  - `SENTRY_AUTH_TOKEN` lets `ci_scripts/ci_post_xcodebuild.sh` upload the archive's dSYMs, so crash reports arrive symbolicated. Without it the build goes on with a warning. See [SENTRY.md](SENTRY.md).
+- **Post-Actions:** three **TestFlight Internal Testing** actions, one each for **iOS**, **macOS** and **tvOS**, all to the group **Internal**. They are needed: Apple's help says "You must always manually add builds created by Xcode Cloud to groups in App Store Connect", so without a post-action a build uploads but reaches no tester. Until 2026-12 only tvOS had one, and 1.11 (118) reached no group on any platform.
 
 ## Why a `release` branch and not a git tag
 
