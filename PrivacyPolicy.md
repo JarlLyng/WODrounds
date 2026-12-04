@@ -5,8 +5,8 @@
 ## The app
 
 - **No accounts.** There are no sign-in or user accounts. Timer settings and state stay on your device; they are not sent to us.
-- **No ads and no tracking.** The app has no advertising, no tracking and no ID of any kind.
-- **Anonymous crash reports and usage counts (iOS only):** The iOS app sends crash reports, whether a session ended in a crash, Apple's performance diagnostics, other technical diagnostics such as app hangs, and a count each time a workout starts and finishes, to **Sentry** (a third-party service). The count's only detail is the mode (EMOM, Intervals or For Time). Each report carries the app version, the iOS version, the device model and the language setting. Every install reports as the same anonymous user: no installation ID, device ID or advertising ID is sent, Sentry is set not to store IP addresses, and nothing is kept on your device for measuring. It never includes your timer settings, your times, your rounds or anything from Apple Health, and none of it is linked to you or used for tracking. See [Sentry’s privacy policy](https://sentry.io/privacy/).
+- **No ads and no tracking.** The app has no advertising and no tracking.
+- **Crash reports and usage counts (iOS only, from version 1.12):** WODrounds 1.11 and earlier send nothing to Sentry: crash reporting is built in but was never switched on in those versions. From version 1.12, the iOS app sends crash reports, whether a session ended in a crash, Apple's performance diagnostics, other technical diagnostics such as app hangs, and a count each time a workout starts and finishes, to **Sentry** (a third-party service). The count's only detail is the mode (EMOM, Intervals or For Time). Each report carries the app version, the iOS version, the device model and the language setting. Every install reports as the same anonymous user, and no installation ID, device ID or advertising ID is sent. The only IDs in the reports are random ones Sentry makes for one launch of the app or for one report: they tie the reports of that launch together but point to no device or person. Sentry is set not to store IP addresses. It never includes your timer settings, your times, your rounds or anything from Apple Health, and none of it is linked to you or used for tracking. See [Sentry’s privacy policy](https://sentry.io/privacy/).
 
 ## This website (wodrounds.iamjarl.com)
 
@@ -17,4 +17,4 @@
 
 If you grant permission, the app can save completed workouts to the Health app (activity type: HIIT). That data stays in Health on your device and is not sent to us.
 
-*Last updated: November 2026*
+*Last updated: December 2026*
