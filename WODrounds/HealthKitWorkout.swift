@@ -14,6 +14,12 @@ import HealthKit
 final class HealthKitWorkoutController {
     private let healthStore = HKHealthStore()
     private var builder: HKWorkoutBuilder?
+    /// iOS 26+: the workout runs as a real workout session, as on the Watch (#224). That is
+    /// what keeps the app running with the screen locked, so the count-in ends, the rounds
+    /// turn, the cues play and the Live Activity follows while the phone is in a pocket.
+    /// Its builder is the session's HKLiveWorkoutBuilder, a kind of HKWorkoutBuilder, so the
+    /// saving below is the same. Older systems save with a plain builder, as before.
+    private var session: AnyObject?
     private var workoutStartDate: Date?
     private let activityType: HKWorkoutActivityType = .highIntensityIntervalTraining
 
@@ -58,7 +64,14 @@ final class HealthKitWorkoutController {
         let config = HKWorkoutConfiguration()
         config.activityType = activityType
         config.locationType = .indoor
-        let newBuilder = HKWorkoutBuilder(healthStore: healthStore, configuration: config, device: .local())
+        let newBuilder: HKWorkoutBuilder
+        if #available(iOS 26.0, *), let workoutSession = try? HKWorkoutSession(healthStore: healthStore, configuration: config) {
+            session = workoutSession
+            workoutSession.startActivity(with: startDate)
+            newBuilder = workoutSession.associatedWorkoutBuilder()
+        } else {
+            newBuilder = HKWorkoutBuilder(healthStore: healthStore, configuration: config, device: .local())
+        }
         builder = newBuilder
         workoutStartDate = startDate
         newBuilder.beginCollection(withStart: startDate) { [weak self] _, error in
@@ -72,14 +85,51 @@ final class HealthKitWorkoutController {
         }
     }
 
+    /// Pause and resume the session with the timer, so Health records the pause (iOS 26+).
+    func pauseWorkout() {
+        if #available(iOS 26.0, *) { (session as? HKWorkoutSession)?.pause() }
+    }
+
+    func resumeWorkout() {
+        if #available(iOS 26.0, *) { (session as? HKWorkoutSession)?.resume() }
+    }
+
+    /// True while a workout session keeps the app running in the background (iOS 26+).
+    var isSessionRunning: Bool {
+        if #available(iOS 26.0, *), let s = session as? HKWorkoutSession {
+            return s.state == .running || s.state == .paused
+        }
+        return false
+    }
+
+    /// iOS 26+: after a crash the system relaunches the app with the workout session still
+    /// running. The timer that belonged to it is gone, so end the session rather than leave
+    /// the phone in a workout nobody can see. Call once at launch.
+    func endRecoveredSession() {
+        guard #available(iOS 26.0, *), HKHealthStore.isHealthDataAvailable() else { return }
+        healthStore.recoverActiveWorkoutSession { recovered, _ in
+            recovered?.associatedWorkoutBuilder().discardWorkout()
+            recovered?.end()
+        }
+    }
+
     /// Call when the workout ends (finished, reset, or cancel). Saves the workout to Health.
     func endWorkout(endDate: Date, completion: ((Bool) -> Void)? = nil) {
         guard let currentBuilder = builder, let startDate = workoutStartDate else {
             completion?(false)
             return
         }
+        let currentSession = session
         builder = nil
         workoutStartDate = nil
+        session = nil
+        if #available(iOS 26.0, *), let s = currentSession as? HKWorkoutSession {
+            s.stopActivity(with: max(endDate, startDate.addingTimeInterval(1)))
+        }
+        let finish: (Bool) -> Void = { ok in
+            if #available(iOS 26.0, *) { (currentSession as? HKWorkoutSession)?.end() }
+            completion?(ok)
+        }
 
         // Ensure end date is after start date.
         let safeEndDate = max(endDate, startDate.addingTimeInterval(1))
@@ -90,7 +140,7 @@ final class HealthKitWorkoutController {
                 // Try to finish anyway — sometimes endCollection errors are non-fatal.
             }
             guard let self = self else {
-                DispatchQueue.main.async { completion?(false) }
+                DispatchQueue.main.async { finish(false) }
                 return
             }
 
@@ -111,10 +161,10 @@ final class HealthKitWorkoutController {
                     if let addError {
                         print("[HealthKit] add energy sample failed: \(addError.localizedDescription)")
                     }
-                    self.finishBuilder(currentBuilder, completion: completion)
+                    self.finishBuilder(currentBuilder, completion: finish)
                 }
             } else {
-                self.finishBuilder(currentBuilder, completion: completion)
+                self.finishBuilder(currentBuilder, completion: finish)
             }
         }
     }
@@ -134,8 +184,10 @@ final class HealthKitWorkoutController {
     /// Call if the user cancels before any real workout (e.g. countdown aborted). No-op if no workout was started.
     func discardWorkout() {
         builder?.discardWorkout()
+        if #available(iOS 26.0, *) { (session as? HKWorkoutSession)?.end() }
         builder = nil
         workoutStartDate = nil
+        session = nil
     }
 }
 #endif

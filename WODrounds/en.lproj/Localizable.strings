@@ -52,3 +52,16 @@
 
 /* Whole-workout countdown, secondary to the phase countdown */
 "%@ left" = "%@ left";
+
+/* Siri, Shortcuts and the Action button (#224) */
+"Start Workout" = "Start Workout";
+"Pause Workout" = "Pause Workout";
+"Resume Workout" = "Resume Workout";
+"Stop Workout" = "Stop Workout";
+"Starts EMOM, Intervals or For Time in WODrounds with the values you last set, after the 10-second count-in." = "Starts EMOM, Intervals or For Time in WODrounds with the values you last set, after the 10-second count-in.";
+"Pauses the EMOM or Intervals workout that is running in WODrounds." = "Pauses the EMOM or Intervals workout that is running in WODrounds.";
+"Resumes the paused workout in WODrounds." = "Resumes the paused workout in WODrounds.";
+"Stops the workout that is running in WODrounds." = "Stops the workout that is running in WODrounds.";
+"Mode" = "Mode";
+"Workout Mode" = "Workout Mode";
+"Start ${mode}" = "Start ${mode}";
