@@ -24,7 +24,7 @@ enum Haptics {
 }
 
 struct ContentView: View {
-    @State private var timerMode: TimerUIMode = initialTimerMode()
+    @ObservedObject private var workout = WorkoutController.shared
     @AppStorage("emomRounds") private var rounds: Int = 10
     @AppStorage("emomRoundLengthSeconds") private var emomRoundLengthSeconds: Int = 60
     @AppStorage("intervalsWorkSeconds") private var intervalsWork: Int = 30
@@ -32,14 +32,12 @@ struct ContentView: View {
     @AppStorage("intervalsRounds") private var intervalsRounds: Int = 8
     // For Time cap; 0 = "No cap" sentinel (see forTimeCapRange).
     @AppStorage("forTimeCapSeconds") private var forTimeCapSeconds: Int = 0
-    @State private var engine = initialEngine()
 
     var body: some View {
         TimelineView(.periodic(from: Date(), by: 1.0)) { timeline in
             GeometryReader { geo in
             iOSContent(
-                engine: $engine,
-                timerMode: $timerMode,
+                workout: workout,
                 rounds: $rounds,
                 emomRoundLength: $emomRoundLengthSeconds,
                 intervalsWork: $intervalsWork,
@@ -50,14 +48,6 @@ struct ContentView: View {
                 layoutSize: geo.size
             )
             }
-            .onChange(of: timeline.date) { newDate in
-                if engine.state == .running {
-                    var e = engine
-                    e.tick(now: newDate)
-                    engine = e
-                    WODTimerSync.write(engine.syncPayload(now: newDate))
-                }
-            }
         }
         .padding(DesignTokens.Spacing.md)
         .background(DesignTokens.Common.Background.app(scheme))
@@ -67,8 +57,11 @@ struct ContentView: View {
 }
 
 private struct iOSContent: View {
-    @Binding var engine: WODTimerEngine
-    @Binding var timerMode: TimerUIMode
+    /// The workout itself, ticked by the controller even when this screen isn't drawn.
+    @ObservedObject var workout: WorkoutController
+    private var engine: WODTimerEngine { workout.engine }
+    private var timerMode: TimerUIMode { workout.timerMode }
+    private var countdownEndTime: Date? { workout.countdownEndTime }
     @Binding var rounds: Int
     @Binding var emomRoundLength: Int
     @Binding var intervalsWork: Int
@@ -83,28 +76,8 @@ private struct iOSContent: View {
     @Environment(\.colorScheme) private var scheme
 
     @State private var showCancelConfirmation = false
-    @State private var lastHapticRound: Int = 0
-    @State private var lastHapticPhase: WODTimerPhase?
-    // Tracks the last round we announced a "rounds remaining" cue for, so the
-    // cue fires once per round even though Intervals changes phase twice per round.
-    @State private var lastRoundsRemainingRound: Int = 0
     @State private var showAbout = false
-    @State private var countdownEndTime: Date? = {
-        #if DEBUG
-        return SiteCapture.countInEnd
-        #else
-        return nil
-        #endif
-    }()
     @State private var flashScreen = false
-    // In-round cue state — tracks which cues have fired this (round, phase) so each fires once.
-    @State private var lastHalfwayRound: Int? = nil
-    @State private var lastHalfwayPhase: WODTimerPhase? = nil
-    @State private var lastTenSecondsRound: Int? = nil
-    @State private var lastTenSecondsPhase: WODTimerPhase? = nil
-    @State private var lastBeepSecond: Int = -1
-    @State private var lastBeepRound: Int? = nil
-    @State private var lastBeepPhase: WODTimerPhase? = nil
     @AppStorage("completedWorkoutCount") private var completedWorkoutCount: Int = 0
     /// Highest review threshold already asked at, so each one is asked once.
     @AppStorage("lastReviewRequestCount") private var lastReviewRequestCount: Int = 0
@@ -207,23 +180,10 @@ private struct iOSContent: View {
         .padding(DesignTokens.Spacing.md)
         .overlay { flashOverlay }
         .overlay { countdownOverlay }
-        .onChange(of: now) { newDate in
-            handleDateChange(newDate)
-            checkInRoundCues(now: newDate)
-        }
         .onChange(of: engine.state) { newState in
             applyIdleTimer(newState)
-            if newState == .idle || newState == .finished {
-                lastHapticRound = 0
-                lastHapticPhase = nil
-                lastRoundsRemainingRound = 0
-                resetInRoundCueState()
-            }
+            // The haptic, the sound, Health and the count are the controller's (#224).
             if newState == .finished {
-                Haptics.strong()
-                Telemetry.workoutFinished(timerMode)
-                HealthKitWorkoutController.shared.endWorkout(endDate: engine.effectiveWorkoutEndDate(now: Date()) ?? Date())
-                WorkoutSoundManager.playYouDidIt()
                 completedWorkoutCount += 1
                 if let threshold = ReviewPrompt.thresholdToAsk(completed: completedWorkoutCount,
                                                                lastAsked: lastReviewRequestCount) {
@@ -235,27 +195,9 @@ private struct iOSContent: View {
                 }
             }
         }
-        .onChange(of: snapshot.currentRound) { newRound in
-            if (engine.state == .running || engine.state == .paused), timerMode == .emom, newRound > lastHapticRound {
-                Haptics.light()
-                triggerFlash()
-                lastHapticRound = newRound
-                WorkoutSoundManager.checkRoundsRemaining(currentRound: newRound, totalRounds: rounds)
-            }
-        }
-        .onChange(of: snapshot.currentPhase) { newPhase in
-            if (engine.state == .running || engine.state == .paused), timerMode == .intervals, newPhase != lastHapticPhase {
-                Haptics.medium()
-                triggerFlash()
-                lastHapticPhase = newPhase
-                // Phase changes twice per round (work→rest, rest→work); only announce
-                // rounds-remaining once per round so the cue isn't spoken twice.
-                if snapshot.currentRound != lastRoundsRemainingRound {
-                    lastRoundsRemainingRound = snapshot.currentRound
-                    WorkoutSoundManager.checkRoundsRemaining(currentRound: snapshot.currentRound, totalRounds: intervalsRounds)
-                }
-            }
-        }
+        // A new EMOM round or an Intervals work/rest change: the controller has played the
+        // cue and the tap, the screen flashes.
+        .onChange(of: workout.roundChange) { _ in triggerFlash() }
         .onAppear {
             applyIdleTimer(engine.state)
             // Setup values persist now, so rebuild the engine from them: initialEngine()
@@ -266,9 +208,7 @@ private struct iOSContent: View {
             // A link picks a mode on the setup screen and nothing else (#208). During the
             // count-in, a workout or the Done screen it only brings the app forward.
             guard let mode = deepLinkTimerMode(url), engine.state == .idle, countdownEndTime == nil else { return }
-            timerMode = mode
-            UserDefaults.standard.set(mode.rawValue, forKey: lastTimerModeKey)
-            syncEngineIfIdle(engine.state)
+            workout.select(mode)
         }
         .sheet(isPresented: $showAbout) { AboutView() }
         .confirmationDialog("Cancel workout?", isPresented: $showCancelConfirmation, titleVisibility: .visible) {
@@ -389,7 +329,7 @@ private struct iOSContent: View {
         // with three mode segments the switch now reaches the right edge, so
         // "For Time" would sit under the info icon without this.
         VStack(spacing: DesignTokens.Spacing.md * spacingScale) {
-            SharedModeSwitch(timerMode: $timerMode, onModeChange: { syncEngineIfIdle(engine.state) }, theme: modeSwitchTheme,
+            SharedModeSwitch(timerMode: $workout.timerMode, onModeChange: { syncEngineIfIdle(engine.state) }, theme: modeSwitchTheme,
                              stacksWhenNarrow: isTwoColumn)
             Text(LocalizedStringKey(modeHelpText))
                 .font(.system(size: DesignTokens.Typography.Size.sm * fontScale, weight: DesignTokens.Typography.Weight.regular, design: .monospaced))
@@ -580,10 +520,7 @@ private struct iOSContent: View {
                         .font(.system(size: DesignTokens.Typography.Numeral.lg.size * fontScale, weight: DesignTokens.Typography.Weight.bold, design: .monospaced))
                         .monospacedDigit()
                         .foregroundStyle(DesignTokens.Common.Text.primary(scheme))
-                    SharedCancelButton(action: {
-                        countdownEndTime = nil
-                        Haptics.light()
-                    }, theme: cancelTheme)
+                    SharedCancelButton(action: { workout.cancelCountdown() }, theme: cancelTheme)
                     .frame(maxWidth: maxContentWidth)
                     .padding(.top, DesignTokens.Spacing.xl * spacingScale)
                     .padding(.horizontal, DesignTokens.Spacing.xxxl)
@@ -600,101 +537,8 @@ private struct iOSContent: View {
 
     @ViewBuilder
     private var cancelConfirmationContent: some View {
-        Button("Cancel workout", role: .destructive) {
-            let endDate = engine.effectiveWorkoutEndDate(now: Date()) ?? Date()
-            var e = engine
-            e.reset()
-            engine = e
-            WODTimerSync.write(engine.syncPayload(now: Date()))
-            HealthKitWorkoutController.shared.endWorkout(endDate: endDate)
-        }
+        Button("Cancel workout", role: .destructive) { workout.cancel() }
         Button("Keep going", role: .cancel) {}
-    }
-
-    private func handleDateChange(_ newDate: Date) {
-        if let end = countdownEndTime, newDate >= end {
-            Haptics.light()
-            lastHapticRound = 1
-            lastHapticPhase = .work
-            var e = engine
-            e.start(now: end)
-            engine = e
-            countdownEndTime = nil
-            WODTimerSync.write(engine.syncPayload(now: end))
-            HealthKitWorkoutController.shared.startWorkout(startDate: end)
-            WorkoutSoundManager.playGetReadyStart()
-            Telemetry.workoutStarted(timerMode)
-        }
-    }
-
-    /// In-round audio cues that fire during a running phase:
-    /// - **Halfway**: voice "halfway" when half of the phase is left (only if phase > 40s)
-    /// - **Ten seconds**: voice "ten seconds" at 10s left (only if phase > 15s)
-    /// - **3-2-1 countdown**: short beep at 3, 2, 1 seconds left (always)
-    ///
-    /// Idempotent — each cue fires at most once per (round, phase) tuple.
-    private func checkInRoundCues(now: Date) {
-        guard engine.state == .running else { return }
-        // For Time counts up with no rounds/phases — none of the in-round cues apply.
-        if case .forTime = engine.mode { return }
-        let snapshot = engine.snapshot(now: now)
-        let remaining = snapshot.remainingTimeInPhase
-        let round = snapshot.currentRound
-        let phase = snapshot.currentPhase
-
-        // Phase duration depends on mode
-        let phaseDuration: TimeInterval = {
-            switch engine.mode {
-            case .emom(_, let spr):
-                return TimeInterval(spr)
-            case .intervals(let w, let r, _):
-                return TimeInterval(phase == .work ? w : r)
-            case .forTime:
-                return 0 // unreachable (guarded above); keeps the switch exhaustive
-            }
-        }()
-
-        // Halfway voice cue — only on phases long enough to keep cues separated.
-        if phaseDuration > 40 {
-            let halfTime = phaseDuration / 2
-            if remaining >= halfTime - 0.5, remaining <= halfTime + 0.5,
-               !(lastHalfwayRound == round && lastHalfwayPhase == phase) {
-                lastHalfwayRound = round
-                lastHalfwayPhase = phase
-                WorkoutSoundManager.speakHalfway()
-            }
-        }
-
-        // Ten-seconds voice cue
-        if phaseDuration > 15,
-           remaining >= 9.5, remaining <= 10.5,
-           !(lastTenSecondsRound == round && lastTenSecondsPhase == phase) {
-            lastTenSecondsRound = round
-            lastTenSecondsPhase = phase
-            WorkoutSoundManager.speakTenSecondsLeft()
-        }
-
-        // 3-2-1 countdown beep — fires at 3, 2, 1 seconds left in any phase.
-        let secInt = Int(remaining.rounded())
-        if (1...3).contains(secInt) {
-            let isSameTrigger = lastBeepSecond == secInt && lastBeepRound == round && lastBeepPhase == phase
-            if !isSameTrigger {
-                lastBeepSecond = secInt
-                lastBeepRound = round
-                lastBeepPhase = phase
-                WorkoutSoundManager.playCountdownBeep()
-            }
-        }
-    }
-
-    private func resetInRoundCueState() {
-        lastHalfwayRound = nil
-        lastHalfwayPhase = nil
-        lastTenSecondsRound = nil
-        lastTenSecondsPhase = nil
-        lastBeepSecond = -1
-        lastBeepRound = nil
-        lastBeepPhase = nil
     }
 
     private func triggerFlash() {
@@ -729,47 +573,25 @@ private struct iOSContent: View {
         }
     }
 
+    /// The steppers' onChange: the controller rebuilds the engine from the stored values.
     private func syncEngineIfIdle(_ state: WODTimerEngineState) {
-        guard state == .idle || state == .finished else { return }
-        #if DEBUG
-        if SiteCapture.isActive { return } // keep the captured moment, Done screen included
-        #endif
-        switch timerMode {
-        case .emom:
-            engine = WODTimerEngine(emomRounds: rounds, secondsPerRound: emomRoundLength)
-        case .intervals:
-            engine = WODTimerEngine(workSeconds: intervalsWork, restSeconds: intervalsRest, rounds: intervalsRounds)
-        case .forTime:
-            engine = WODTimerEngine(forTimeCapSeconds: forTimeEngineCap(forTimeCap))
-        }
+        workout.syncEngineIfIdle()
     }
 
     private func iosPrimaryButton(snapshot: WODTimerEngineSnapshot, now: Date) -> some View {
         let (title, action): (String, () -> Void) = switch snapshot.state {
         case .idle:
-            ("Start", {
-                // Request Health permission first so the dialog appears before countdown.
-                // Countdown starts only after the user has responded; then startWorkout can save to Health.
-                HealthKitWorkoutController.shared.requestAuthorizationIfNeeded { _ in
-                    countdownEndTime = Date().addingTimeInterval(10)
-                }
-            })
+            // Asks for Health access first, so the dialog comes before the count-in.
+            ("Start", { workout.start() })
         case .running:
             // For Time: the clock runs until you stop it (a For Time WOD isn't
             // paused). Stop freezes the final time via finish(now:); Cancel below
             // still discards. Other modes keep Pause.
             timerMode == .forTime
-                ? ("Stop", { var e = engine; e.finish(now: now); engine = e; WODTimerSync.write(engine.syncPayload(now: now)) })
-                : ("Pause", { var e = engine; e.pause(now: now); engine = e; WODTimerSync.write(engine.syncPayload(now: now)) })
-        case .paused: ("Resume", { var e = engine; e.resume(now: now); engine = e; WODTimerSync.write(engine.syncPayload(now: now)) })
-        case .finished: ("Reset", {
-            let endDate = engine.effectiveWorkoutEndDate(now: now) ?? now
-            var e = engine
-            e.reset()
-            engine = e
-            WODTimerSync.write(engine.syncPayload(now: now))
-            HealthKitWorkoutController.shared.endWorkout(endDate: endDate)
-        })
+                ? ("Stop", { workout.stop() })
+                : ("Pause", { workout.pause() })
+        case .paused: ("Resume", { workout.resume() })
+        case .finished: ("Reset", { workout.reset() })
         }
         return SharedPrimaryButton(title: title, action: action, theme: primaryTheme)
             .animation(.easeInOut(duration: 0.2), value: snapshot.state)
