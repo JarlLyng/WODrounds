@@ -192,9 +192,13 @@ private struct ExpandedBottom: View {
         .padding(.horizontal, 4)
     }
 
-    /// iOS 27's narrower island (an iPhone on its side): the buttons drop their words.
+    /// iOS 27's narrower island (an iPhone on its side): the buttons drop their words. The
+    /// property is in the iOS 27 SDK only (Xcode 27, Swift 6.4); GitHub's runner builds with
+    /// Xcode 26, where the words just stay. Xcode Cloud, which builds the release, is on 27.
     private var limitedWidth: Bool {
+        #if compiler(>=6.4)
         if #available(iOS 27.0, *) { return environment.isDynamicIslandLimitedInWidth }
+        #endif
         return false
     }
 }
