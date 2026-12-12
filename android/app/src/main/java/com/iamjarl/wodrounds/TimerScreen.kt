@@ -59,7 +59,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import com.iamjarl.design.DesignTokens
 import com.iamjarl.design.DesignTokens.ColorToken
 import androidx.compose.ui.graphics.Path
@@ -133,7 +132,7 @@ class Palette(
     val card: Color,
     val primary: Color,
     val onPrimary: Color,
-    /** The Cancel workout dialog's fill. */
+    /** The Cancel workout dialog's fill: Surface.overlay, the opaque surface for dialogs. */
     val dialog: Color,
 )
 
@@ -145,9 +144,7 @@ private val Dark = Palette(
     card = ColorToken.Dark.Background.card,
     primary = ColorToken.Dark.primary,
     onPrimary = ColorToken.Dark.onPrimary,
-    // No opaque raised surface in dark yet (Surface.default is the screen's black), so the
-    // dialog would vanish into it: built from tokens until iamjarl-design#130 adds one.
-    dialog = ColorToken.Dark.Border.subtle.compositeOver(ColorToken.Dark.Background.app),
+    dialog = ColorToken.Dark.Surface.overlay,
 )
 private val Light = Palette(
     background = ColorToken.Light.Background.app,
@@ -157,7 +154,7 @@ private val Light = Palette(
     card = ColorToken.Light.Background.card,
     primary = ColorToken.Light.primary,
     onPrimary = ColorToken.Light.onPrimary,
-    dialog = ColorToken.Light.Surface.default,
+    dialog = ColorToken.Light.Surface.overlay,
 )
 // The Cancel fill is the shared state colour, the same in both, as iOS (ColorToken.State).
 private val Error = ColorToken.State.error
