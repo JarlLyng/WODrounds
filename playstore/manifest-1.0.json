@@ -1,0 +1,254 @@
+{
+  "app": "WODrounds",
+  "mode": "light",
+  "accent": "#D0FF00",
+  "ground": "#F7F7F3",
+  "glow": 0.16,
+  "align": "center",
+  "weight": "Heavy",
+  "cap_scale": 0.98,
+  "out_dir": "1.0",
+  "shots": [
+    {
+      "raw": "raw/tabata-running-en-US.png",
+      "slot": "android-phone",
+      "caption": "Read it from\nacross the [gym]",
+      "subline": "EMOM, intervals and For Time",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Tabata 20/10",
+          "x": 0.13,
+          "y": 0.33,
+          "angle": -8,
+          "style": "accent"
+        },
+        {
+          "text": "For Time",
+          "x": 0.87,
+          "y": 0.62,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "EMOM",
+          "x": 0.14,
+          "y": 0.9,
+          "angle": 6,
+          "style": "white"
+        }
+      ],
+      "out": "en-US/phone-1.png"
+    },
+    {
+      "raw": "raw/emom-setup-en-US.png",
+      "slot": "android-phone",
+      "caption": "Set it once,\n[start in a tap]",
+      "subline": "1 to 120 rounds, 0:30 to 9:30 each",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "No subscription",
+          "x": 0.78,
+          "y": 0.745,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "No account",
+          "x": 0.2,
+          "y": 0.42,
+          "angle": -7,
+          "style": "white"
+        }
+      ],
+      "out": "en-US/phone-2.png"
+    },
+    {
+      "raw": "raw/fortime-running-en-US.png",
+      "slot": "android-phone",
+      "caption": "For Time\n[counts up]",
+      "subline": "With a cap from 0:30 to 60:00, or none",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Counts with the screen off",
+          "x": 0.58,
+          "y": 0.7,
+          "angle": 6,
+          "style": "dark",
+          "scale": 0.85
+        },
+        {
+          "text": "No ads",
+          "x": 0.18,
+          "y": 0.36,
+          "angle": -8,
+          "style": "white"
+        }
+      ],
+      "out": "en-US/phone-3.png"
+    },
+    {
+      "raw": "raw/tabata-running-da-DK.png",
+      "slot": "android-phone",
+      "caption": "Kan ses fra\nhele [boxen]",
+      "subline": "EMOM, intervaller og For Time",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Tabata 20/10",
+          "x": 0.13,
+          "y": 0.33,
+          "angle": -8,
+          "style": "accent"
+        },
+        {
+          "text": "For Time",
+          "x": 0.87,
+          "y": 0.62,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "EMOM",
+          "x": 0.14,
+          "y": 0.9,
+          "angle": 6,
+          "style": "white"
+        }
+      ],
+      "out": "da-DK/phone-1.png"
+    },
+    {
+      "raw": "raw/emom-setup-da-DK.png",
+      "slot": "android-phone",
+      "caption": "Sæt op én gang,\n[start med ét tryk]",
+      "subline": "1 til 120 runder, 0:30 til 9:30 hver",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Uden abonnement",
+          "x": 0.74,
+          "y": 0.745,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "Ingen konto",
+          "x": 0.2,
+          "y": 0.42,
+          "angle": -7,
+          "style": "white"
+        }
+      ],
+      "out": "da-DK/phone-2.png"
+    },
+    {
+      "raw": "raw/fortime-running-da-DK.png",
+      "slot": "android-phone",
+      "caption": "For Time\n[tæller op]",
+      "subline": "Med en grænse fra 0:30 til 60:00, eller uden",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Tæller med slukket skærm",
+          "x": 0.58,
+          "y": 0.7,
+          "angle": 6,
+          "style": "dark",
+          "scale": 0.85
+        },
+        {
+          "text": "Ingen reklamer",
+          "x": 0.18,
+          "y": 0.36,
+          "angle": -8,
+          "style": "white"
+        }
+      ],
+      "out": "da-DK/phone-3.png"
+    },
+    {
+      "raw": "raw/tabata-running-es-MX.png",
+      "slot": "android-phone",
+      "caption": "Se lee desde\ntodo el [box]",
+      "subline": "EMOM, intervalos y For Time",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Tabata 20/10",
+          "x": 0.13,
+          "y": 0.33,
+          "angle": -8,
+          "style": "accent"
+        },
+        {
+          "text": "For Time",
+          "x": 0.87,
+          "y": 0.62,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "EMOM",
+          "x": 0.14,
+          "y": 0.9,
+          "angle": 6,
+          "style": "white"
+        }
+      ],
+      "out": "es-MX/phone-1.png"
+    },
+    {
+      "raw": "raw/emom-setup-es-MX.png",
+      "slot": "android-phone",
+      "caption": "Ajústalo una vez,\n[inicia con un toque]",
+      "subline": "De 1 a 120 rondas, de 0:30 a 9:30 cada una",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Sin suscripción",
+          "x": 0.78,
+          "y": 0.745,
+          "angle": 7,
+          "style": "dark"
+        },
+        {
+          "text": "Sin cuenta",
+          "x": 0.2,
+          "y": 0.42,
+          "angle": -7,
+          "style": "white"
+        }
+      ],
+      "out": "es-MX/phone-2.png",
+      "cap_scale": 0.88
+    },
+    {
+      "raw": "raw/fortime-running-es-MX.png",
+      "slot": "android-phone",
+      "caption": "For Time\n[cuenta hacia arriba]",
+      "subline": "Con un límite de 0:30 a 60:00, o sin límite",
+      "shot_scale": 0.7,
+      "stickers": [
+        {
+          "text": "Cuenta con la pantalla apagada",
+          "x": 0.58,
+          "y": 0.7,
+          "angle": 6,
+          "style": "dark",
+          "scale": 0.85
+        },
+        {
+          "text": "Sin anuncios",
+          "x": 0.18,
+          "y": 0.36,
+          "angle": -8,
+          "style": "white"
+        }
+      ],
+      "out": "es-MX/phone-3.png"
+    }
+  ]
+}
