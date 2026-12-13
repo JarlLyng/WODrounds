@@ -56,7 +56,7 @@
   "@id": "https://wodrounds.iamjarl.com/#app",
   "name": "WODrounds",
   "applicationCategory": "HealthApplication",
-  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17",
+  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17, Android 10",
   "description": "EMOM, intervalos y For Time, con números que puedes leer en plena serie. En iPhone, Apple Watch, iPad, Mac y Apple TV, con un solo pago. Sin cuenta, sin anuncios, sin suscripción.",
   "url": "https://wodrounds.iamjarl.com/es/index.html",
   "downloadUrl": "https://apps.apple.com/app/id6759229877",
@@ -65,12 +65,20 @@
     "da",
     "es"
   ],
-  "offers": {
-    "@type": "Offer",
-    "price": "2.99",
-    "priceCurrency": "EUR",
-    "url": "https://apps.apple.com/app/id6759229877"
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "EUR",
+      "url": "https://apps.apple.com/app/id6759229877"
+    },
+    {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "EUR",
+      "url": "https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+    }
+  ],
   "screenshot": [
     "https://wodrounds.iamjarl.com/assets/site/tour-emom-es.jpg",
     "https://wodrounds.iamjarl.com/assets/site/tour-intervals-es.jpg",
@@ -152,7 +160,15 @@
       "name": "¿Cuánto cuesta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda."
+        "text": "Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda. La versión de Android se compra por separado en Google Play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿WODrounds está en Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, en teléfonos y tabletas con Android 10 o posterior, en Google Play. Tiene los mismos tres temporizadores y avisos de voz, y sigue contando con la pantalla apagada. Se compra por separado en Google Play, y no hay app para Wear OS ni sincronización entre dispositivos."
       }
     },
     {
@@ -160,7 +176,7 @@
       "name": "¿La app o este sitio me rastrean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La app no tiene analítica ni rastreo publicitario. En iPhone y iPad puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos."
+        "text": "La app no tiene analítica ni rastreo publicitario. En iPhone, iPad y Android puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store y los registros de fallos en la sección de seguridad de los datos de Google Play. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos."
       }
     },
     {
@@ -334,9 +350,11 @@
           <details><summary>¿WODrounds guarda un registro de mis entrenamientos?</summary>
             <p>No. Es un temporizador, no un registro. En iPhone y iPad puede guardar un entrenamiento terminado en Apple Salud como sesión HIIT, si lo permites.</p></details>
           <details><summary>¿Cuánto cuesta?</summary>
-            <p>Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda.</p></details>
+            <p>Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda. La versión de Android se compra por separado en Google Play.</p></details>
+          <details><summary>¿WODrounds está en Android?</summary>
+            <p>Sí, en teléfonos y tabletas con Android 10 o posterior, en <a href="https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds" data-umami-event="store-click" data-umami-event-store="google-play" data-umami-event-placement="faq" data-umami-event-locale="es">Google Play</a>. Tiene los mismos tres temporizadores y avisos de voz, y sigue contando con la pantalla apagada. Se compra por separado en Google Play, y no hay app para Wear OS ni sincronización entre dispositivos.</p></details>
           <details><summary>¿La app o este sitio me rastrean?</summary>
-            <p>La app no tiene analítica ni rastreo publicitario. En iPhone y iPad puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos.</p></details>
+            <p>La app no tiene analítica ni rastreo publicitario. En iPhone, iPad y Android puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store y los registros de fallos en la sección de seguridad de los datos de Google Play. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos.</p></details>
           <details><summary>¿En qué idiomas está la app?</summary>
             <p>Inglés, danés y español. Los avisos de voz están en inglés.</p></details>
         </div>

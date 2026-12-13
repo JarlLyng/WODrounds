@@ -56,7 +56,7 @@
   "@id": "https://wodrounds.iamjarl.com/#app",
   "name": "WODrounds",
   "applicationCategory": "HealthApplication",
-  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17",
+  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17, Android 10",
   "description": "EMOM, intervaller og For Time, med tal du kan læse midt i et sæt. På iPhone, Apple Watch, iPad, Mac og Apple TV, betalt én gang. Ingen konto, ingen reklamer, intet abonnement.",
   "url": "https://wodrounds.iamjarl.com/da/index.html",
   "downloadUrl": "https://apps.apple.com/app/id6759229877",
@@ -65,12 +65,20 @@
     "da",
     "es"
   ],
-  "offers": {
-    "@type": "Offer",
-    "price": "29.00",
-    "priceCurrency": "DKK",
-    "url": "https://apps.apple.com/app/id6759229877"
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "29.00",
+      "priceCurrency": "DKK",
+      "url": "https://apps.apple.com/app/id6759229877"
+    },
+    {
+      "@type": "Offer",
+      "price": "29.00",
+      "priceCurrency": "DKK",
+      "url": "https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+    }
+  ],
   "screenshot": [
     "https://wodrounds.iamjarl.com/assets/site/tour-emom-da.jpg",
     "https://wodrounds.iamjarl.com/assets/site/tour-intervals-da.jpg",
@@ -152,7 +160,15 @@
       "name": "Hvad koster den?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta."
+        "text": "Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta. Android-versionen købes for sig i Google Play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Findes WODrounds til Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, til Android-telefoner og -tablets med Android 10 eller nyere, fra Google Play. Den har de samme tre timere og den samme stemme, og den bliver ved med at tælle, når skærmen er slukket. Den købes for sig i Google Play, og der er ingen Wear OS-app og ingen synkronisering mellem enheder."
       }
     },
     {
@@ -160,7 +176,7 @@
       "name": "Tracker appen eller denne side mig?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Appen har ingen statistik og ingen reklamesporing. På iPhone og iPad kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger."
+        "text": "Appen har ingen statistik og ingen reklamesporing. På iPhone, iPad og Android kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat, og de nedbrudslogs, der står under Datasikkerhed i Google Play. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger."
       }
     },
     {
@@ -334,9 +350,11 @@
           <details><summary>Gemmer WODrounds en log over mine træninger?</summary>
             <p>Nej. Det er en timer, ikke en log. På iPhone og iPad kan den gemme en færdig træning i Apple Sundhed som en HIIT-træning, hvis du tillader det.</p></details>
           <details><summary>Hvad koster den?</summary>
-            <p>Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta.</p></details>
+            <p>Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta. Android-versionen købes for sig i Google Play.</p></details>
+          <details><summary>Findes WODrounds til Android?</summary>
+            <p>Ja, til Android-telefoner og -tablets med Android 10 eller nyere, fra <a href="https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds" data-umami-event="store-click" data-umami-event-store="google-play" data-umami-event-placement="faq" data-umami-event-locale="da">Google Play</a>. Den har de samme tre timere og den samme stemme, og den bliver ved med at tælle, når skærmen er slukket. Den købes for sig i Google Play, og der er ingen Wear OS-app og ingen synkronisering mellem enheder.</p></details>
           <details><summary>Tracker appen eller denne side mig?</summary>
-            <p>Appen har ingen statistik og ingen reklamesporing. På iPhone og iPad kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger.</p></details>
+            <p>Appen har ingen statistik og ingen reklamesporing. På iPhone, iPad og Android kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat, og de nedbrudslogs, der står under Datasikkerhed i Google Play. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger.</p></details>
           <details><summary>Hvilke sprog er appen på?</summary>
             <p>Engelsk, dansk og spansk. Stemmen er på engelsk.</p></details>
         </div>
