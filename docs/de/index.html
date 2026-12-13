@@ -56,7 +56,7 @@
   "@id": "https://wodrounds.iamjarl.com/#app",
   "name": "WODrounds",
   "applicationCategory": "HealthApplication",
-  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17",
+  "operatingSystem": "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17, Android 10",
   "description": "EMOM, Intervalle und For Time, mit Ziffern, die du mitten im Satz lesen kannst. Auf iPhone, Apple Watch, iPad, Mac und Apple TV, einmal bezahlt. Kein Konto, keine Werbung, kein Abo.",
   "url": "https://wodrounds.iamjarl.com/de/index.html",
   "downloadUrl": "https://apps.apple.com/app/id6759229877",
@@ -65,12 +65,20 @@
     "da",
     "es"
   ],
-  "offers": {
-    "@type": "Offer",
-    "price": "2.99",
-    "priceCurrency": "EUR",
-    "url": "https://apps.apple.com/app/id6759229877"
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "EUR",
+      "url": "https://apps.apple.com/app/id6759229877"
+    },
+    {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "EUR",
+      "url": "https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+    }
+  ],
   "screenshot": [
     "https://wodrounds.iamjarl.com/assets/site/tour-emom-en.jpg",
     "https://wodrounds.iamjarl.com/assets/site/tour-intervals-en.jpg",
@@ -152,7 +160,15 @@
       "name": "Was kostet es?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung."
+        "text": "Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung. Die Android-Version wird bei Google Play separat gekauft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es WODrounds für Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, für Android-Smartphones und -Tablets ab Android 10, bei Google Play. Die App hat dieselben drei Timer und Sprachansagen und zählt bei ausgeschaltetem Bildschirm weiter. Sie wird bei Google Play separat gekauft, und es gibt keine Wear-OS-App und keinen Abgleich zwischen Geräten."
       }
     },
     {
@@ -160,7 +176,7 @@
       "name": "Verfolgt mich die App oder diese Seite?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die App hat keine Analyse und kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts."
+        "text": "Die App hat kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Auf Android sendet sie Absturzberichte und ob eine Sitzung mit einem Absturz endete, bei Google Play unter Datensicherheit als Absturzprotokolle und Diagnosedaten aufgeführt. Nichts darin identifiziert dich oder dein Gerät. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts."
       }
     },
     {
@@ -334,9 +350,11 @@
           <details><summary>Führt WODrounds ein Protokoll meiner Workouts?</summary>
             <p>Nein. Es ist ein Timer, kein Trainingstagebuch. Auf iPhone und iPad kann es ein beendetes Workout als HIIT-Training in Apple Health speichern, wenn du es erlaubst.</p></details>
           <details><summary>Was kostet es?</summary>
-            <p>Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung.</p></details>
+            <p>Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung. Die Android-Version wird bei Google Play separat gekauft.</p></details>
+          <details><summary>Gibt es WODrounds für Android?</summary>
+            <p>Ja, für Android-Smartphones und -Tablets ab Android 10, bei <a href="https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds" data-umami-event="store-click" data-umami-event-store="google-play" data-umami-event-placement="faq" data-umami-event-locale="de">Google Play</a>. Die App hat dieselben drei Timer und Sprachansagen und zählt bei ausgeschaltetem Bildschirm weiter. Sie wird bei Google Play separat gekauft, und es gibt keine Wear-OS-App und keinen Abgleich zwischen Geräten.</p></details>
           <details><summary>Verfolgt mich die App oder diese Seite?</summary>
-            <p>Die App hat keine Analyse und kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts.</p></details>
+            <p>Die App hat kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Auf Android sendet sie Absturzberichte und ob eine Sitzung mit einem Absturz endete, bei Google Play unter Datensicherheit als Absturzprotokolle und Diagnosedaten aufgeführt. Nichts darin identifiziert dich oder dein Gerät. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts.</p></details>
           <details><summary>In welchen Sprachen gibt es die App?</summary>
             <p>Englisch, Dänisch und Spanisch. Auf dieser Seite siehst du die englische App. Die Sprachansagen sind auf Englisch.</p></details>
         </div>
