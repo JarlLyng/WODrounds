@@ -47,6 +47,10 @@ android {
         }
         release {
             if (System.getenv("WODROUNDS_UPLOAD_STORE") != null) signingConfig = signingConfigs.getByName("upload")
+            // Symbol tables for native libraries the dependencies bring, put in the bundle for Play
+            // Console. The only one today, androidx.graphics.path from Compose, ships stripped, so
+            // nothing is extracted yet; this picks up any later dependency that ships symbols.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             buildConfigField("String", "SENTRY_ENVIRONMENT", "\"$sentryEnvironment\"")
         }
     }
