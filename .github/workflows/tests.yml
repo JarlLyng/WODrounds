@@ -11,6 +11,14 @@ on:
       - '.github/ISSUE_TEMPLATE/**'
       - '.github/pull_request_template.md'
       - 'LICENSE'
+      - '.gitignore'
+      # The site's source and its scripts, and the store text and pictures. Not
+      # scripts/engine-fixtures/ or test-fixtures/: the engine tests read those.
+      - 'site/**'
+      - 'scripts/*.py'
+      - 'scripts/vendor_design.sh'
+      - 'appstore/**'
+      - 'playstore/**'
   pull_request:
     branches: [main]
     paths-ignore:
@@ -19,6 +27,14 @@ on:
       - '.github/ISSUE_TEMPLATE/**'
       - '.github/pull_request_template.md'
       - 'LICENSE'
+      - '.gitignore'
+      # The site's source and its scripts, and the store text and pictures. Not
+      # scripts/engine-fixtures/ or test-fixtures/: the engine tests read those.
+      - 'site/**'
+      - 'scripts/*.py'
+      - 'scripts/vendor_design.sh'
+      - 'appstore/**'
+      - 'playstore/**'
 
 concurrency:
   group: tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
