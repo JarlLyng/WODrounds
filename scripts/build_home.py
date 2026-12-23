@@ -63,7 +63,9 @@ LANGS = [
 LANG_NAMES = {"en": "English", "da": "Dansk", "de": "Deutsch", "es": "Español",
               "fr": "Français", "nb": "Norsk", "sv": "Svenska"}
 
-PLAY_URL = "https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+# The same campaign tags as the design system's Google Play badge.
+PLAY_URL = ("https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+            "&utm_source=site&utm_medium=web&referrer=utm_source%3Dsite%26utm_medium%3Dweb")
 
 # What the live apps run on: Apple's since the iPhone Duo release, 1.10 (#146, #160), and
 # Android's since 1.0 (#244).
@@ -111,7 +113,7 @@ def faq_answer(q: dict, lang: str) -> str:
         return text
     if e(words) not in text:
         raise SystemExit(f'{lang}: "{words}" is not in the answer to "{q["q"]}"')
-    link = (f'<a href="{PLAY_URL}" data-umami-event="store-click" data-umami-event-store="google-play" '
+    link = (f'<a href="{e(PLAY_URL)}" data-umami-event="store-click" data-umami-event-store="google-play" '
             f'data-umami-event-placement="faq" data-umami-event-locale="{lang}">{e(words)}</a>')
     return text.replace(e(words), link, 1)
 
