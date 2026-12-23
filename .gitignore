@@ -71,3 +71,6 @@ marketing/
 # Only the set that ships belongs in git, under appstore/<version>/.
 appstore/*-preview/
 appstore/manifest-*.json
+
+# Text that isn't public, waiting for the hub to fetch it (AGENTS.md, "Boundaries").
+to-hub/
