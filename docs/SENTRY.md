@@ -84,12 +84,17 @@ When uploading an archive to App Store Connect, Xcode may show: **Upload Symbols
 
 ### Checking the envelopes on Android
 
-Debug builds may send cleartext to `10.0.2.2` only (the emulator's address for the Mac; `app/src/debug`). Run the same capture server on `127.0.0.1:8969`, build with `SENTRY_DSN="http://0123456789abcdef0123456789abcdef@10.0.2.2:8969/1" ./gradlew assembleDebug`, install, start the app, crash it with `adb shell am crash com.iamjarl.wodrounds` and start it again. Pass when every `session` has `did` `anonymous`, the `event` has `user` `{"id": "anonymous"}` and no `device.id`, `device_app_hash` or `boot_time`, and no UUID or `/data/app/` path appears anywhere. Last checked with sentry-android 8.63.0 on 2026-11-22 on the API 36 emulator: passed.
+Debug builds may send cleartext to `10.0.2.2` only (the emulator's address for the Mac; `app/src/debug`). Run the same capture server on `127.0.0.1:8969`, build with `SENTRY_DSN="http://0123456789abcdef0123456789abcdef@10.0.2.2:8969/1" ./gradlew assembleDebug`, install, start the app, crash it with `adb shell am crash com.iamjarl.wodrounds` and start it again. Pass when every `session` has `did` `anonymous`, the `event` has `user` `{"id": "anonymous"}` and no `device.id`, `device_app_hash` or `boot_time`, and no UUID or `/data/app/` path appears anywhere. Last checked with sentry-android 8.63.0 on 2026-12-23 on the API 36 emulator: passed.
 
 ### Google Play's Data safety
 
 With these reports on, Data safety can no longer say "no data": it lists Crash logs and Diagnostics, collected, not shared, not linked to an identity, required, encrypted in transit, purpose Analytics (Google's Analytics includes diagnosing and fixing crashes), as Wean's does. Google exempts apps that are only on the internal track, so the form must change before a build with Sentry goes past internal.
 
 ## Privacy
+
+Both SDKs add facts about the device to every report by themselves, and the privacy policy names them. Read them again after every SDK upgrade, and change the policy if the list grows:
+
+- **iOS (sentry-cocoa 9.32.0):** app start time, model, screen size, processor count, memory, thermal state, low power mode, battery level and charging (not on the simulator), connection type, orientation, locale, calendar and time zone.
+- **Android (sentry-android 8.63.0):** app start time, the app's permissions, manufacturer and model, screen size, processor, memory, storage, battery level, temperature and charging, orientation, locale and time zone. No connection type: the app doesn't have `ACCESS_NETWORK_STATE`.
 
 The privacy policy, `PrivacyInfo.xcprivacy` and the App Store label name every kind of data, all not linked to the user and not used for tracking: Crash Data, Performance Data and Other Diagnostic Data (crashes, MetricKit, app hangs), and Product Interaction and Fitness (the two feature counts: a workout starting or finishing is Product Interaction, and its mode is Fitness). The App Store label reads: Data Not Linked to You, Diagnostics (Crash Data, Performance Data, Other Diagnostic Data), Usage Data (Product Interaction), Health & Fitness (Fitness). Health is not on the label: the workout saved to Apple Health stays on the device, and Apple counts data processed only on the device as not collected. See [Sentry privacy](https://docs.sentry.io/product/security/).
