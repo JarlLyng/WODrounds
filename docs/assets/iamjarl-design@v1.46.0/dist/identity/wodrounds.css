@@ -1,5 +1,5 @@
 /* IAMJARL identity for WODrounds: generated, do not edit */
-/* design system v1.35.1. Dark only: this sheet holds the site in that mode whatever the visitor's setting. */
+/* design system v1.46.0. Dark only: this sheet holds the site in that mode whatever the visitor's setting. */
 /* Display face: JetBrains Mono (OFL-1.1). Self-host it; see design.md. */
 
 :root {
@@ -40,11 +40,16 @@
     --ij-color-bg-disabled: rgba(255, 255, 255, 0.07);
     --ij-color-surface-default: #000000;
     --ij-color-surface-raised: rgba(255, 255, 255, 0.03);
+    --ij-color-surface-overlay: #1C1C1E;
     --ij-color-border-subtle: rgba(255, 255, 255, 0.12);
     --ij-color-border-default: rgba(255, 255, 255, 0.18);
     --ij-color-state-success: #4CAF50;
     --ij-color-state-warning: #FF6B35;
     --ij-color-state-error: #FF453A;
+    --ij-color-category-blue: #335189;
+    --ij-color-category-teal: #036056;
+    --ij-color-category-amber: #6B4D01;
+    --ij-color-category-rose: #7F3848;
     --ij-color-bg-app: #0B0C0D;
     --ij-color-bg-card: #17191B;
     --ij-color-surface-default: #17191B;
@@ -80,11 +85,16 @@
   --ij-color-bg-disabled: rgba(255, 255, 255, 0.07);
   --ij-color-surface-default: #000000;
   --ij-color-surface-raised: rgba(255, 255, 255, 0.03);
+  --ij-color-surface-overlay: #1C1C1E;
   --ij-color-border-subtle: rgba(255, 255, 255, 0.12);
   --ij-color-border-default: rgba(255, 255, 255, 0.18);
   --ij-color-state-success: #4CAF50;
   --ij-color-state-warning: #FF6B35;
   --ij-color-state-error: #FF453A;
+  --ij-color-category-blue: #335189;
+  --ij-color-category-teal: #036056;
+  --ij-color-category-amber: #6B4D01;
+  --ij-color-category-rose: #7F3848;
   --ij-color-bg-app: #0B0C0D;
   --ij-color-bg-card: #17191B;
   --ij-color-surface-default: #17191B;

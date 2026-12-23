@@ -1000,6 +1000,12 @@ html:not([lang="en"]) a[hreflang="en"]:not([lang])::after {
   align-items: center;
 }
 
+/* The two badges, still centred where they wrap to one above the other. */
+.cta .ij-store-badges,
+.guide-cta .ij-store-badges {
+  justify-content: center;
+}
+
 /* Workout example cards (landing pages) */
 .workout-examples {
   display: grid;

@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "Le seul minuteur WOD dont vous avez besoin.",
-    "lede": "EMOM, intervalles et For Time, avec des chiffres lisibles en pleine série. Sur votre iPhone et votre Apple Watch, payé une seule fois.",
+    "lede": "EMOM, intervalles et For Time, avec des chiffres lisibles en pleine série. Sur votre iPhone et votre Apple Watch, ou sur Android, payé une seule fois.",
     "loopAlt": "WODrounds pendant un Tabata de 20 secondes de travail et 10 de repos : il reste cinq secondes de travail au tour 3 sur 8, puis le repos commence."
   },
   "pieces": {
@@ -155,11 +155,16 @@
     },
     {
       "q": "Combien ça coûte ?",
-      "a": "Un seul achat couvre iPhone, iPad, Apple Watch, Mac et Apple TV. Sans abonnement, sans achats intégrés, sans publicité. L'App Store affiche le prix dans votre devise."
+      "a": "Un seul achat couvre iPhone, iPad, Apple Watch, Mac et Apple TV. Sans abonnement, sans achats intégrés, sans publicité. L'App Store affiche le prix dans votre devise. La version Android s'achète séparément sur Google Play."
+    },
+    {
+      "q": "WODrounds existe-t-il sur Android ?",
+      "a": "Oui, sur les téléphones et tablettes sous Android 10 ou plus récent, sur Google Play. On y retrouve les trois mêmes minuteurs et les mêmes annonces vocales, et le décompte continue écran éteint. Il s'achète séparément sur Google Play, et il n'y a ni app Wear OS ni synchronisation entre appareils.",
+      "playLink": "Google Play"
     },
     {
       "q": "L'app ou ce site me pistent-ils ?",
-      "a": "L'app n'a ni statistiques ni pistage publicitaire. Sur iPhone et iPad, elle peut envoyer des rapports de plantage pour que je corrige les bugs, c'est le Diagnostic de l'étiquette de confidentialité de l'App Store. Ce site compte les pages vues avec Umami, sans cookies. Aucun des deux ne voit vos séances."
+      "a": "L'app n'a pas de pistage publicitaire. Sur iPhone et iPad, elle peut envoyer des rapports de plantage pour que je corrige les bugs, c'est le Diagnostic de l'étiquette de confidentialité de l'App Store. Sur Android, elle envoie des rapports de plantage et indique si une session s'est terminée par un plantage, ce que la section Sécurité des données de Google Play présente comme journaux de plantage et diagnostics. Rien dans ces rapports ne vous identifie, ni vous ni votre appareil. Ce site compte les pages vues avec Umami, sans cookies. Aucun des deux ne voit vos séances."
     },
     {
       "q": "En quelles langues est l'app ?",

@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "Den eneste WOD-timer du har brug for.",
-    "lede": "EMOM, intervaller og For Time, med tal du kan læse midt i et sæt. På din iPhone og dit Apple Watch, betalt én gang.",
+    "lede": "EMOM, intervaller og For Time, med tal du kan læse midt i et sæt. På din iPhone og dit Apple Watch, eller på Android, betalt én gang.",
     "loopAlt": "WODrounds kører en Tabata, 20 sekunders arbejde og 10 sekunders hvile: fem sekunders arbejde tilbage i runde 3 af 8, så begynder hvilen."
   },
   "pieces": {
@@ -155,11 +155,16 @@
     },
     {
       "q": "Hvad koster den?",
-      "a": "Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta."
+      "a": "Ét køb dækker iPhone, iPad, Apple Watch, Mac og Apple TV. Intet abonnement, ingen køb i appen, ingen reklamer. App Store viser prisen i din valuta. Android-versionen købes for sig i Google Play."
+    },
+    {
+      "q": "Findes WODrounds til Android?",
+      "a": "Ja, til Android-telefoner og -tablets med Android 10 eller nyere, fra Google Play. Den har de samme tre timere og den samme stemme, og den bliver ved med at tælle, når skærmen er slukket. Den købes for sig i Google Play, og der er ingen Wear OS-app og ingen synkronisering mellem enheder.",
+      "playLink": "Google Play"
     },
     {
       "q": "Tracker appen eller denne side mig?",
-      "a": "Appen har ingen statistik og ingen reklamesporing. På iPhone og iPad kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger."
+      "a": "Appen har ingen reklamesporing. På iPhone og iPad kan den sende nedbrudsrapporter, så jeg kan rette fejl, og det er den Diagnostik, der står i App Stores privatlivsmærkat. På Android sender den nedbrudsrapporter, og om en session endte i et nedbrud, og det står som nedbrudslogs og diagnosticering under Datasikkerhed i Google Play. Intet i dem identificerer dig eller din enhed. Siden tæller sidevisninger med Umami uden cookies. Ingen af dem ser dine træninger."
     },
     {
       "q": "Hvilke sprog er appen på?",

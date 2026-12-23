@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "El único temporizador WOD que necesitas.",
-    "lede": "EMOM, intervalos y For Time, con números que puedes leer en plena serie. En tu iPhone y tu Apple Watch, con un solo pago.",
+    "lede": "EMOM, intervalos y For Time, con números que puedes leer en plena serie. En tu iPhone y tu Apple Watch, o en Android, con un solo pago.",
     "loopAlt": "WODrounds en un Tabata de 20 segundos de trabajo y 10 de descanso: quedan cinco segundos de trabajo en la ronda 3 de 8 y luego empieza el descanso."
   },
   "pieces": {
@@ -155,11 +155,16 @@
     },
     {
       "q": "¿Cuánto cuesta?",
-      "a": "Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda."
+      "a": "Una compra cubre iPhone, iPad, Apple Watch, Mac y Apple TV. Sin suscripción, sin compras dentro de la app, sin anuncios. El App Store muestra el precio en tu moneda. La versión de Android se compra por separado en Google Play."
+    },
+    {
+      "q": "¿WODrounds está en Android?",
+      "a": "Sí, en teléfonos y tabletas con Android 10 o posterior, en Google Play. Tiene los mismos tres temporizadores y avisos de voz, y sigue contando con la pantalla apagada. Se compra por separado en Google Play, y no hay app para Wear OS ni sincronización entre dispositivos.",
+      "playLink": "Google Play"
     },
     {
       "q": "¿La app o este sitio me rastrean?",
-      "a": "La app no tiene analítica ni rastreo publicitario. En iPhone y iPad puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos."
+      "a": "La app no tiene rastreo publicitario. En iPhone y iPad puede enviar informes de fallos para que pueda corregir errores, y eso es el Diagnóstico de la etiqueta de privacidad del App Store. En Android envía informes de fallos y si una sesión terminó en un fallo, que la sección de seguridad de los datos de Google Play muestra como registros de fallos y diagnósticos. Nada en ellos te identifica a ti ni a tu dispositivo. Este sitio cuenta visitas con Umami, sin cookies. Ninguno ve tus entrenamientos."
     },
     {
       "q": "¿En qué idiomas está la app?",
