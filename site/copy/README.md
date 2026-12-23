@@ -28,7 +28,8 @@ seven files, and rebuild, rather than editing a page by hand.
   `es` is Spain's (Datos no vinculados contigo), matching its euro price, not Mexico's.
   The data types are set inline, not as a list.
 - `maker`: the maker's note, signed "Jarl".
-- `faq`: mirrored in the FAQPage JSON-LD.
+- `faq`: mirrored in the FAQPage JSON-LD. An answer with `playLink` links those words to Google
+  Play on the page; the JSON-LD keeps the plain text.
 
 ## The app's language on each page
 
