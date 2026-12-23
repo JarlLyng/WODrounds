@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "Den enda WOD-timer du behöver.",
-    "lede": "EMOM, intervaller och For Time, med siffror du kan läsa mitt i ett set. På din iPhone och din Apple Watch, betald en gång.",
+    "lede": "EMOM, intervaller och For Time, med siffror du kan läsa mitt i ett set. På din iPhone och din Apple Watch, eller på Android, betald en gång.",
     "loopAlt": "WODrounds kör en Tabata med 20 sekunders arbete och 10 sekunders vila: fem sekunders arbete kvar i varv 3 av 8, sedan börjar vilan."
   },
   "pieces": {
@@ -155,11 +155,16 @@
     },
     {
       "q": "Vad kostar den?",
-      "a": "Ett köp gäller för iPhone, iPad, Apple Watch, Mac och Apple TV. Ingen prenumeration, inga köp i appen, inga annonser. App Store visar priset i din valuta."
+      "a": "Ett köp gäller för iPhone, iPad, Apple Watch, Mac och Apple TV. Ingen prenumeration, inga köp i appen, inga annonser. App Store visar priset i din valuta. Android-versionen köps separat på Google Play."
+    },
+    {
+      "q": "Finns WODrounds för Android?",
+      "a": "Ja, för Android-telefoner och surfplattor med Android 10 eller senare, på Google Play. Den har samma tre timrar och samma röst, och den fortsätter räkna när skärmen är avstängd. Den köps separat på Google Play, och det finns ingen Wear OS-app och ingen synkning mellan enheter.",
+      "playLink": "Google Play"
     },
     {
       "q": "Spårar appen eller den här sidan mig?",
-      "a": "Appen har ingen statistik och ingen annonsspårning. På iPhone och iPad kan den skicka kraschrapporter så att jag kan rätta fel, och det är Diagnostik i App Stores integritetsetikett. Sidan räknar sidvisningar med Umami, utan cookies. Ingen av dem ser dina pass."
+      "a": "Appen har ingen annonsspårning. På iPhone och iPad kan den skicka kraschrapporter så att jag kan rätta fel, och det är Diagnostik i App Stores integritetsetikett. På Android skickar den kraschrapporter och om en session slutade med en krasch, vilket Google Play visar som kraschloggar och diagnostik under Datasäkerhet. Inget i dem identifierar dig eller din enhet. Sidan räknar sidvisningar med Umami, utan cookies. Ingen av dem ser dina pass."
     },
     {
       "q": "Vilka språk finns appen på?",

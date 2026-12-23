@@ -16,12 +16,12 @@ trap 'rm -rf "$SRC"' EXIT
 
 curl -sfL "https://github.com/JarlLyng/iamjarl-design/archive/refs/tags/v$V.tar.gz" | tar -xz --strip-components=1 -C "$SRC"
 mkdir -p "$DEST"
-# What the pages load: the files below, every language's white App Store badge, and the
+# What the pages load: the files below, every language's store badges, and the
 # JetBrains Mono faces the font sheet finds at ../../fonts/.
 (cd "$SRC" && tar -cf - \
   dist/css/tokens.css dist/identity/wodrounds.css dist/fonts/jetbrains-mono.css \
   dist/kit/kit.css dist/kit/kit.js dist/components/ij-nav.js dist/components/ij-footer.js \
-  badges/app-store-white-{en-us,da-dk,de-de,es-es,fr-fr,no-no,sv-se}.svg \
+  badges/{app-store-black,google-play}-{en-us,da-dk,de-de,es-es,fr-fr,no-no,sv-se}.svg \
   fonts/jetbrains-mono-*.woff2) | tar -xf - -C "$DEST"
 
 bad=0

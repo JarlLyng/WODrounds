@@ -29,7 +29,7 @@ COPY = ROOT / "site" / "copy"
 SITE = "https://wodrounds.iamjarl.com"
 APP_ID = "6759229877"
 
-DESIGN_VERSION = "1.35.1"
+DESIGN_VERSION = "1.46.0"
 # The live pages load the design system from the site's own copy, not from a CDN (#197,
 # iamjarl-design#100). scripts/vendor_design.sh puts it in docs/assets/ and checks every
 # file against the tag's dist/sri.json; the integrity values here are those files' hashes.
@@ -63,8 +63,13 @@ LANGS = [
 LANG_NAMES = {"en": "English", "da": "Dansk", "de": "Deutsch", "es": "Español",
               "fr": "Français", "nb": "Norsk", "sv": "Svenska"}
 
-# What the live app runs on, since the iPhone Duo release, 1.10 (#146, #160).
-OPERATING_SYSTEM = "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17"
+# The same campaign tags as the design system's Google Play badge.
+PLAY_URL = ("https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds"
+            "&utm_source=site&utm_medium=web&referrer=utm_source%3Dsite%26utm_medium%3Dweb")
+
+# What the live apps run on: Apple's since the iPhone Duo release, 1.10 (#146, #160), and
+# Android's since 1.0 (#244).
+OPERATING_SYSTEM = "iOS 17, iPadOS 17, watchOS 10, macOS 13, tvOS 17, Android 10"
 
 UMAMI = ('<script defer src="https://umami-iamjarl.vercel.app/script.js" '
          'data-website-id="7a65d61a-b231-4611-b514-3c6cd0a5b7b3" data-do-not-track="true" '
@@ -97,6 +102,20 @@ def fragment(path: str) -> str:
 
 def e(text: str) -> str:
     return html.escape(text, quote=True)
+
+
+def faq_answer(q: dict, lang: str) -> str:
+    """The visible answer. "playLink" in the copy names the words, the first time they come,
+    that link to Google Play. The JSON-LD keeps the plain text."""
+    text = e(q["a"])
+    words = q.get("playLink")
+    if not words:
+        return text
+    if e(words) not in text:
+        raise SystemExit(f'{lang}: "{words}" is not in the answer to "{q["q"]}"')
+    link = (f'<a href="{e(PLAY_URL)}" data-umami-event="store-click" data-umami-event-store="google-play" '
+            f'data-umami-event-placement="faq" data-umami-event-locale="{lang}">{e(words)}</a>')
+    return text.replace(e(words), link, 1)
 
 
 def url_for(folder: str) -> str:
@@ -231,7 +250,7 @@ def build(lang: str, folder: str, og_locale: str) -> str:
 </div>'''
 
     faq = "\n".join(
-        f'<details><summary>{e(q["q"])}</summary>\n  <p>{e(q["a"])}</p></details>' for q in c["faq"])
+        f'<details><summary>{e(q["q"])}</summary>\n  <p>{faq_answer(q, lang)}</p></details>' for q in c["faq"])
 
     # Footer: the page's own links, every language, the registry's cross-links.
     f = c["footer"]

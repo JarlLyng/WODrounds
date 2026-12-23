@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "Der einzige WOD-Timer, den du brauchst.",
-    "lede": "EMOM, Intervalle und For Time, mit Ziffern, die du mitten im Satz lesen kannst. Auf deinem iPhone und deiner Apple Watch, einmal bezahlt.",
+    "lede": "EMOM, Intervalle und For Time, mit Ziffern, die du mitten im Satz lesen kannst. Auf deinem iPhone und deiner Apple Watch oder auf Android, einmal bezahlt.",
     "loopAlt": "WODrounds bei einem Tabata mit 20 Sekunden Arbeit und 10 Sekunden Pause: fünf Sekunden Arbeit übrig in Runde 3 von 8, dann beginnt die Pause."
   },
   "pieces": {
@@ -155,11 +155,16 @@
     },
     {
       "q": "Was kostet es?",
-      "a": "Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung."
+      "a": "Ein Kauf gilt für iPhone, iPad, Apple Watch, Mac und Apple TV. Kein Abo, keine In-App-Käufe, keine Werbung. Der App Store zeigt den Preis in deiner Währung. Die Android-Version wird bei Google Play separat gekauft."
+    },
+    {
+      "q": "Gibt es WODrounds für Android?",
+      "a": "Ja, für Android-Smartphones und -Tablets ab Android 10, bei Google Play. Die App hat dieselben drei Timer und Sprachansagen und zählt bei ausgeschaltetem Bildschirm weiter. Sie wird bei Google Play separat gekauft, und es gibt keine Wear-OS-App und keinen Abgleich zwischen Geräten.",
+      "playLink": "Google Play"
     },
     {
       "q": "Verfolgt mich die App oder diese Seite?",
-      "a": "Die App hat keine Analyse und kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts."
+      "a": "Die App hat kein Werbe-Tracking. Auf iPhone und iPad kann sie Absturzberichte senden, damit ich Fehler beheben kann, das ist die Diagnose im Datenschutzetikett des App Store. Auf Android sendet sie Absturzberichte und ob eine Sitzung mit einem Absturz endete, bei Google Play unter Datensicherheit als Absturzprotokolle und Diagnosedaten aufgeführt. Nichts darin identifiziert dich oder dein Gerät. Diese Seite zählt Seitenaufrufe mit Umami, ohne Cookies. Keins von beiden sieht deine Workouts."
     },
     {
       "q": "In welchen Sprachen gibt es die App?",

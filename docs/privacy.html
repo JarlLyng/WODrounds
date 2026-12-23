@@ -25,13 +25,13 @@
   <link rel="icon" href="images/favicon-dark.png" type="image/png">
   <link rel="apple-touch-icon" href="images/favicon-dark.png">
 <!-- frame:head -->
-<!-- The homes' design system files, v1.35.1, without the kit's marketing sections (#189). Built by scripts/build_pages.py. -->
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.35.1/dist/css/tokens.css" integrity="sha384-dwNVnicsf+dtw01r5p08OIz0PAoO6RGpCdqZ4uOMnjy52ZvPD8H6/XoSie5rGYTe">
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.35.1/dist/identity/wodrounds.css" integrity="sha384-86gFQt4xHRuPHt8HX82O8jA86jFf52TNc3mBtyGNTA4l5E5Ea9g5IMBNuBbpdDKQ">
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.35.1/dist/fonts/jetbrains-mono.css" integrity="sha384-vLVcUAHaAI3a2hjpqWvWViI2ow/hgbPQwV7xWrGKHEoth/gOcm0v0zCcxaRHBq7m">
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.35.1/dist/kit/kit.css" integrity="sha384-nUfZVPynd+qv9zKy31CNHBMAm4lfLPzO2XpNIuNW/YgL6qQNZDgLjG5aYRDoR6Qm">
-<script type="module" src="/assets/iamjarl-design@v1.35.1/dist/components/ij-nav.js" integrity="sha384-95VZFSpjnq1uGjMyR2zC3pAec8DTD+3cyJATjk5Kl4WpTj1vPnWkgZOLM3qETtSn"></script>
-<script type="module" src="/assets/iamjarl-design@v1.35.1/dist/components/ij-footer.js" integrity="sha384-i37426tUYyrzNktVPZXGI26zfSccQnLf7v7bj8+w9GMsCiimLXduUK//vx30mU/g"></script>
+<!-- The homes' design system files, v1.46.0, without the kit's marketing sections (#189). Built by scripts/build_pages.py. -->
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.46.0/dist/css/tokens.css" integrity="sha384-pnIxgGSOg38J2qofi6Ejwn2ccYX+dnN1sBkYT7r7br/6jo1z6zzUWkznNp3Qfsaz">
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.46.0/dist/identity/wodrounds.css" integrity="sha384-obhHQvTu9E0MmvfcO8vld0H5V36oghuzGpyug0K0fjMjZbe3rRLQ7zPO7+Kij+KM">
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.46.0/dist/fonts/jetbrains-mono.css" integrity="sha384-TZ33GhqejQUWIeoOrPSr1gvuCwmGHCRIW7ENMCbmVF+Fb3GlNz/pQuI0r3uLMFc/">
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.46.0/dist/kit/kit.css" integrity="sha384-uDaxwqRRqoJNq+XeJWzIO76HPODr0JeSqLIiWrQ9Smc6NX4m/v59UqAmNDX318IZ">
+<script type="module" src="/assets/iamjarl-design@v1.46.0/dist/components/ij-nav.js" integrity="sha384-1ar7Feu3KMpuAKV/UG3bBuw+T/LTr2fw962dsRz2wswc6ShTgA7VdjZ7IdTqFdIV"></script>
+<script type="module" src="/assets/iamjarl-design@v1.46.0/dist/components/ij-footer.js" integrity="sha384-yh2mQPHcA66H7IjJHS2Z/q6UE/q++vbXhkzcPs8IoPSFpOS1BLVG29EIKkfupQHK"></script>
 <!-- /frame:head -->
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
@@ -54,7 +54,7 @@
   <a slot="links" href="index.html#timers">Timers</a>
   <a slot="links" href="index.html#where">Where it works</a>
   <a slot="links" href="index.html#faq">FAQ</a>
-  <a slot="cta" href="https://apps.apple.com/app/id6759229877?pt=128512007&amp;ct=site&amp;mt=8" data-umami-event="store-click" data-umami-event-store="app-store" data-umami-event-placement="nav" data-umami-event-locale="en">Download</a>
+  <a slot="cta" href="https://apps.apple.com/app/id6759229877?pt=128512007&amp;ct=site&amp;mt=8" data-umami-event="store-click" data-umami-event-store="app-store" data-umami-event-placement="nav" data-umami-event-locale="en" data-ij-android="https://play.google.com/store/apps/details?id=com.iamjarl.wodrounds&amp;utm_source=site&amp;utm_medium=web&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb">Download</a>
 </ij-nav>
 <!-- /frame:nav -->
 
@@ -68,8 +68,8 @@
         <ul>
           <li><strong>No accounts.</strong> There are no sign-in or user accounts. Timer settings and state stay on your device; they are not sent to us.</li>
           <li><strong>No ads and no tracking.</strong> The app has no advertising and no tracking.</li>
-          <li><strong>Crash reports and usage counts (iOS only, from version 1.12):</strong> WODrounds 1.11 and earlier send nothing to Sentry: crash reporting is built in but was never switched on in those versions. From version 1.12, the iOS app sends crash reports, whether a session ended in a crash, Apple’s performance diagnostics, other technical diagnostics such as app hangs, and a count each time a workout starts and finishes, to <strong>Sentry</strong> (a third-party service). The count’s only detail is the mode (EMOM, Intervals or For Time). Each report carries the app version, the iOS version, the device model and the language setting. Every install reports as the same anonymous user, and no installation ID, device ID or advertising ID is sent. The only IDs in the reports are random ones Sentry makes for one launch of the app or for one report: they tie the reports of that launch together but point to no device or person. Sentry is set not to store IP addresses. It never includes your timer settings, your times, your rounds or anything from Apple Health, and none of it is linked to you or used for tracking. See <a href="https://sentry.io/privacy/" rel="noopener noreferrer">Sentry’s privacy policy</a>.</li>
-          <li><strong>Crash reports (Android):</strong> The Android app sends crash reports, reports when the app stops responding, and whether a session ended in a crash, to <strong>Sentry</strong>. It sends no usage counts. Each report carries the app version, the Android version, the device model and the language setting. Every install reports as the same anonymous user, and before a report leaves the phone the app removes the device ID, the per-install app hash and the time the phone last started. The only IDs left are random ones Sentry makes for one launch of the app or for one report, which point to no device or person, and Sentry is set not to store IP addresses. It never includes your timer settings, your times or your rounds, and none of it is linked to you or used for tracking.</li>
+          <li><strong>Crash reports and usage counts (iOS only, from version 1.12):</strong> WODrounds 1.11 and earlier send nothing to Sentry: crash reporting is built in but was never switched on in those versions. From version 1.12, the iOS app sends crash reports, whether a session ended in a crash, Apple’s performance diagnostics, other technical diagnostics such as app hangs, and a count each time a workout starts and finishes, to <strong>Sentry</strong> (a third-party service). The count’s only detail is the mode (EMOM, Intervals or For Time). Each report carries the technical details of the fault, what the app was doing just before, and technical facts about the device at that moment: the app and iOS version, when the app was started, the device model, screen size, processor and memory, the battery level and whether it is charging, how warm the device is, whether it is on Wi-Fi or mobile data, and its language, region and time zone. Every install reports as the same anonymous user, and no installation ID, device ID or advertising ID is sent. The only IDs in the reports are random ones Sentry makes for one launch of the app or for one report: they tie the reports of that launch together but point to no device or person. Sentry is set not to store IP addresses. It never includes your timer settings, your times, your rounds or anything from Apple Health, and none of it is linked to you or used for tracking. See <a href="https://sentry.io/privacy/" rel="noopener noreferrer">Sentry’s privacy policy</a>.</li>
+          <li><strong>Crash reports (Android):</strong> The Android app sends crash reports, reports when the app stops responding, and whether a session ended in a crash, to <strong>Sentry</strong>. It sends no usage counts. Each report carries the technical details of the fault, what the app was doing just before, and technical facts about the device at that moment: the app and Android version, when the app was started, the device model, screen size, processor and memory, how much storage is free, the battery level and temperature and whether it is charging, which permissions the app has, and its language, region and time zone. Every install reports as the same anonymous user, and before a report leaves the phone the app removes the device ID, the per-install app hash and the time the phone last started. The only IDs left are random ones Sentry makes for one launch of the app or for one report, which point to no device or person, and Sentry is set not to store IP addresses. It never includes your timer settings, your times or your rounds, and none of it is linked to you or used for tracking.</li>
         </ul>
 
         <h2>This website (wodrounds.iamjarl.com)</h2>
@@ -100,7 +100,7 @@
 <a slot="links" href="no/index.html" hreflang="nb" lang="nb">Norsk</a>
 <a slot="links" href="sv/index.html" hreflang="sv" lang="sv">Svenska</a>
 <!-- IAMJARL cross-links for WODrounds: generated, do not edit -->
-<!-- design system v1.35.1, registry updated 2026-10-13 -->
+<!-- design system v1.46.0, registry updated 2026-12-23 -->
 <!-- Paste inside <ij-footer app="wodrounds">. Rebuild to refresh. -->
 <a slot="cross-links" href="https://anvilworkout.iamjarl.com">Anvil Workout</a>
 <a slot="cross-links" href="https://walkful.iamjarl.com">Walkful</a>

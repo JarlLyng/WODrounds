@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "The only WOD timer you need.",
-    "lede": "EMOM, intervals and For Time, with digits you can read mid-set. On your iPhone and your Apple Watch, paid for once.",
+    "lede": "EMOM, intervals and For Time, with digits you can read mid-set. On your iPhone and your Apple Watch, or on Android, paid for once.",
     "loopAlt": "WODrounds running a Tabata, 20 seconds of work and 10 of rest: five seconds of work left in round 3 of 8, then rest begins."
   },
   "pieces": {
@@ -157,11 +157,16 @@
     },
     {
       "q": "What does it cost?",
-      "a": "One purchase covers iPhone, iPad, Apple Watch, Mac and Apple TV. No subscription, no in-app purchases, no ads. The App Store shows the price in your currency."
+      "a": "One purchase covers iPhone, iPad, Apple Watch, Mac and Apple TV. No subscription, no in-app purchases, no ads. The App Store shows the price in your currency. Android is a separate purchase on Google Play."
+    },
+    {
+      "q": "Is WODrounds on Android?",
+      "a": "Yes, on Android phones and tablets with Android 10 or later, from Google Play. It has the same three timers and voice cues, and it keeps counting with the screen off. It is a separate purchase on Google Play, and there is no Wear OS app and no sync between devices.",
+      "playLink": "Google Play"
     },
     {
       "q": "Does the app or this site track me?",
-      "a": "The app has no analytics and no ad tracking. On iPhone and iPad it can send crash reports so I can fix bugs, which is the Diagnostics on the App Store's privacy label. This site counts page views with Umami, without cookies. Neither sees your workouts."
+      "a": "The app has no ad tracking. On iPhone and iPad it can send crash reports so I can fix bugs, which is the Diagnostics on the App Store's privacy label. On Android it sends crash reports and whether a session ended in a crash, which Google Play's data safety section lists as crash logs and diagnostics. Nothing in them identifies you or your device. This site counts page views with Umami, without cookies. Neither sees your workouts."
     },
     {
       "q": "Which languages is the app in?",

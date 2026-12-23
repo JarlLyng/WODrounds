@@ -11,6 +11,11 @@
   object-fit: contain;
 }
 
+/* "temporizador" is wider than a phone at the headline's size, and the page scrolled sideways. */
+@media (max-width: 420px) {
+  html[lang="es"] .ij-hero .ij-display { font-size: 12.4vw; }
+}
+
 /* The one big number. It doesn't count up. */
 .home-five {
   font-size: var(--ij-mkt-wordmark-size);
