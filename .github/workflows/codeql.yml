@@ -6,8 +6,8 @@ name: CodeQL
 on:
   pull_request:
     branches: [main]
-    # Skip the ~30 min Swift analysis when a PR touches only docs / markdown /
-    # GitHub templates — there is no code to scan. The weekly scheduled scan
+    # Skip the ~30 min Swift analysis when a PR touches only docs, the site, store
+    # text, markdown or GitHub templates: there is no Swift to scan. The weekly scheduled scan
     # still covers the whole codebase regardless.
     paths-ignore:
       - 'docs/**'
@@ -15,6 +15,14 @@ on:
       - '.github/ISSUE_TEMPLATE/**'
       - '.github/pull_request_template.md'
       - 'LICENSE'
+      - '.gitignore'
+      # The site's source and its scripts, and the store text and pictures. Not
+      # scripts/engine-fixtures/ or test-fixtures/: the engine tests read those.
+      - 'site/**'
+      - 'scripts/*.py'
+      - 'scripts/vendor_design.sh'
+      - 'appstore/**'
+      - 'playstore/**'
   schedule:
     - cron: '20 14 * * 3'
 
