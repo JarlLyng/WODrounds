@@ -1,0 +1,15 @@
+/* WODrounds Live: the Live Activity (#224). The app's own words where it has them. */
+
+"Get ready" = "Prepárate";
+"Paused" = "En pausa";
+"Done" = "Listo";
+"Work" = "Trabajo";
+"Rest" = "Descanso";
+"Intervals" = "Intervalos";
+"Time left" = "Tiempo restante";
+"Pause" = "Pausar";
+"Resume" = "Reanudar";
+"Stop" = "Detener";
+"Finished in %@" = "Terminado en %@";
+"Cap %@" = "Límite %@";
+"Round %lld / %lld Rounds" = "Ronda %lld / %lld rondas";

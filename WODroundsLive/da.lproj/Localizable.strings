@@ -1,0 +1,15 @@
+/* WODrounds Live: the Live Activity (#224). The app's own words where it has them. */
+
+"Get ready" = "Gør dig klar";
+"Paused" = "På pause";
+"Done" = "Færdig";
+"Work" = "Arbejd";
+"Rest" = "Hvil";
+"Intervals" = "Intervaller";
+"Time left" = "Tid tilbage";
+"Pause" = "Pause";
+"Resume" = "Genoptag";
+"Stop" = "Stop";
+"Finished in %@" = "Fuldført på %@";
+"Cap %@" = "Grænse %@";
+"Round %lld / %lld Rounds" = "Runde %lld / %lld runder";
