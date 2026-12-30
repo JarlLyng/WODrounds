@@ -25,6 +25,8 @@ object Telemetry {
         SentryAndroid.init(context) { o ->
             o.dsn = dsn
             o.environment = BuildConfig.SENTRY_ENVIRONMENT
+            // Which R8 mapping reads this build's stack traces: one ID per build, not per install.
+            BuildConfig.SENTRY_PROGUARD_UUID.takeIf { it.isNotEmpty() }?.let { o.proguardUuid = it }
             o.isSendDefaultPii = false
             // Crash reports and sessions only: no performance tracing, and nothing that watches
             // the screen (no screenshot or view hierarchy of the user's workout, no taps).

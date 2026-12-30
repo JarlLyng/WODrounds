@@ -12,3 +12,4 @@ is for the App Store. Not served by Pages.
 - `1.0/feature-graphic.png`: 1024 x 500, 24-bit, no alpha.
 - `1.0/fgs-declaration.md` and `1.0/fgs-specialuse.mp4`: the foreground service declaration and
   its video.
+- `<version>/store-text.md`: What's New in every language, from 1.0.1 on.
