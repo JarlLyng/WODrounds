@@ -13,6 +13,9 @@ struct WODroundsApp: App {
         #if os(iOS)
         WODTimerSync.activate()
         Telemetry.start()
+        // iOS 26+: a workout session left running by a crash has no timer behind it.
+        HealthKitWorkoutController.shared.endRecoveredSession()
+        WorkoutLiveActivity.shared.endLeftovers()
         #endif
     }
 

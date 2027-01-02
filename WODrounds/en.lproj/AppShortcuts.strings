@@ -1,0 +1,11 @@
+/* App Shortcut phrases (#224). ${mode} is EMOM, Intervals or For Time. */
+
+"Start ${mode} in ${applicationName}" = "Start ${mode} in ${applicationName}";
+"Start an ${mode} in ${applicationName}" = "Start an ${mode} in ${applicationName}";
+"Start a ${mode} workout in ${applicationName}" = "Start a ${mode} workout in ${applicationName}";
+"Pause ${applicationName}" = "Pause ${applicationName}";
+"Pause my workout in ${applicationName}" = "Pause my workout in ${applicationName}";
+"Resume ${applicationName}" = "Resume ${applicationName}";
+"Resume my workout in ${applicationName}" = "Resume my workout in ${applicationName}";
+"Stop ${applicationName}" = "Stop ${applicationName}";
+"Stop my workout in ${applicationName}" = "Stop my workout in ${applicationName}";
