@@ -9,6 +9,17 @@ All notable user-facing changes to WODrounds. Newest first.
 - **Fixed:** release builds never carried a Sentry DSN, so no crash report was ever sent. `INFOPLIST_KEY_SentryDSN` is ignored for a custom key, and an xcconfig cuts a URL at `//`. The DSN is now in `Info.plist`, written `/$()/` in the xcconfig, and an archive whose app lacks a whole DSN fails.
 - **Internal:** sentry-cocoa 8.58 to 9.32; TestFlight builds report as `testflight`, not `production`; an Xcode Cloud archive without `SENTRY_DSN` now fails instead of shipping without crash reports.
 
+## Android 1.0.1 (8)
+
+On Google Play 2 January 2027. The text is in `playstore/1.0.1/store-text.md`.
+
+- **Fixed:** the − and + buttons for rounds in EMOM did nothing in 1.0, so every EMOM had 10 rounds (#256). The outer edges of the work buttons in Intervals were dead too. Hidden buttons from the other modes lay on top and took the taps.
+- **Changed:** the app is much smaller. Release builds go through R8, which Google Play asks for from 15 February 2027 (#255).
+
+## Android 1.0 (7)
+
+On Google Play 21 December 2026. The first Android version: EMOM, Intervals and For Time, in English, Danish and Spanish.
+
 ## 1.11 (build 22)
 
 The release that lets the iPhone Duo In-App Event go in for review. The App Store text is in `appstore/1.11/store-text.md`.
