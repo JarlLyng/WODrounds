@@ -24,9 +24,15 @@ android {
         applicationId = "com.iamjarl.wodrounds"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.0"
+        versionCode = 8
+        versionName = "1.0.1"
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
+        // The ID of this build's R8 mapping, so Sentry can turn R8's short names back into ours
+        // once the mapping is uploaded under it. Empty unless bundle-release.sh passes it; the
+        // same for every install of a build, so it names no one.
+        val proguardUuid = providers.gradleProperty("sentryProguardUuid").orElse("").get().trim()
+            .filter { it.isLetterOrDigit() || it == '-' }
+        buildConfigField("String", "SENTRY_PROGUARD_UUID", "\"$proguardUuid\"")
     }
 
     // The upload key lives outside the repo. Release builds read its path and password from
@@ -47,6 +53,12 @@ android {
         }
         release {
             if (System.getenv("WODROUNDS_UPLOAD_STORE") != null) signingConfig = signingConfigs.getByName("upload")
+            // R8 shrinks, optimizes and obfuscates the release build, which Google Play asks for
+            // from 2027-02-15 (#255). The libraries bring their own rules. bundle-release.sh keeps
+            // each bundle's mapping, which a stack trace needs to be read.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Symbol tables for native libraries the dependencies bring, put in the bundle for Play
             // Console. The only one today, androidx.graphics.path from Compose, ships stripped, so
             // nothing is extracted yet; this picks up any later dependency that ships symbols.
