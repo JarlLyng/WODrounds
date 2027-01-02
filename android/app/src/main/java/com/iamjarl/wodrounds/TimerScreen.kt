@@ -627,8 +627,9 @@ private fun RepeatButton(symbol: String, description: String, size: Dp, fontSize
                 contentDescription = description
                 onClick { step(); true }
             }
-            .pointerInput(enabled) {
-                if (!enabled) return@pointerInput
+            // Only on the mode that's shown: the hidden modes' buttons lie on top of it, and one
+            // that listens for touches takes them even when it does nothing with them (#256).
+            .then(if (!enabled) Modifier else Modifier.pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
                     step()
@@ -644,7 +645,7 @@ private fun RepeatButton(symbol: String, description: String, size: Dp, fontSize
                     waitForUpOrCancellation()
                     repeat.cancel()
                 }
-            },
+            }),
         contentAlignment = Alignment.Center,
     ) { Fit(symbol, fontSize, p.onPrimary, FontWeight.Bold) }
 }

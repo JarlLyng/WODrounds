@@ -71,7 +71,11 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 For Google Play's internal track, `scripts/bundle-release.sh` builds a signed bundle
 (`app/build/outputs/bundle/release/app-release.aab`). The upload key is at
 `~/.android/keystores/wodrounds-upload.jks` on the owner's Mac, outside the repo, with its
-password in the macOS keychain (service `wodrounds-android-upload`). Play App Signing holds the
+password in the macOS keychain (service `wodrounds-android-upload`). Release builds go through R8
+(`app/proguard-rules.pro`), which makes the app smaller and shortens its names, so test the
+release build and not only the debug one. The script keeps each bundle's mapping in
+`~/.android/mappings/wodrounds/`; `docs/SENTRY.md` says how to read a crash with it ("Reading a
+crash after R8"). Play App Signing holds the
 app signing key, so a lost upload key can be reset in Play Console. Uploads go through the Play
 Developer API with the keyless `play-publisher` service account, as Wean's do.
 

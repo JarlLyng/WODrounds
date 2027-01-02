@@ -86,6 +86,22 @@ When uploading an archive to App Store Connect, Xcode may show: **Upload Symbols
 
 Debug builds may send cleartext to `10.0.2.2` only (the emulator's address for the Mac; `app/src/debug`). Run the same capture server on `127.0.0.1:8969`, build with `SENTRY_DSN="http://0123456789abcdef0123456789abcdef@10.0.2.2:8969/1" ./gradlew assembleDebug`, install, start the app, crash it with `adb shell am crash com.iamjarl.wodrounds` and start it again. Pass when every `session` has `did` `anonymous`, the `event` has `user` `{"id": "anonymous"}` and no `device.id`, `device_app_hash` or `boot_time`, and no UUID or `/data/app/` path appears anywhere. Last checked with sentry-android 8.63.0 on 2026-12-23 on the API 36 emulator: passed.
 
+R8 rewrites only the release build, so check that one too after an SDK upgrade or a change to the R8 rules. A release build can't send cleartext, so give it debug's `network_security_config` for the check and take it out again before committing. Last checked with R8 on 2026-12-30 (8.63.0, version 1.0.1): passed, and `retrace` gave the crash its real names and lines back.
+
+### Reading a crash after R8
+
+Release builds go through R8 (since 1.0.1, #255), so class and method names in a stack trace are short ones like `a.b.c`. Each bundle has a mapping that turns them back. Play Console gets it inside the bundle and reads its own crash reports with it.
+
+For Sentry, `android/scripts/bundle-release.sh` gives each bundle a new ProGuard UUID, passes it to the app (`options.proguardUuid`, sent as a debug image of type `proguard`) and keeps the mapping in `~/.android/mappings/wodrounds/<versionCode>-<UUID>-mapping.txt`, outside the repo. The UUID belongs to the build, so it's the same for every install and names no one. Upload the mapping when the bundle goes to Play:
+
+```sh
+sentry-cli upload-proguard --org iamjarl --project wodrounds --uuid <UUID> <mapping file>
+```
+
+`--uuid` is hidden in sentry-cli's help and marked deprecated, but works in 3.4.0 (checked 2026-12-30). Without it, sentry-cli makes a UUID from the file's content, and Sentry can't match the crash to the mapping.
+
+To read a trace by hand, use `retrace <mapping file> <trace file>` from the Android SDK's command-line tools.
+
 ### Google Play's Data safety
 
 With these reports on, Data safety can no longer say "no data": it lists Crash logs and Diagnostics, collected, not shared, not linked to an identity, required, encrypted in transit, purpose Analytics (Google's Analytics includes diagnosing and fixing crashes), as Wean's does. Google exempts apps that are only on the internal track, so the form must change before a build with Sentry goes past internal.
