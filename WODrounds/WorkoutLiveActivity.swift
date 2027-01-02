@@ -29,6 +29,14 @@ final class WorkoutLiveActivity {
 
     private init() {}
 
+    /// Call once at launch. If the app was closed during a workout, its Live Activity is
+    /// still on the Lock Screen with no workout behind it.
+    func endLeftovers() {
+        for leftover in Activity<WorkoutActivityAttributes>.activities {
+            Task { await leftover.end(nil, dismissalPolicy: .immediate) }
+        }
+    }
+
     /// Brings the Live Activity in line with the workout. Cheap when nothing changed, so
     /// the controller calls it on every tick.
     func refresh(_ w: WorkoutController, now: Date = Date()) {

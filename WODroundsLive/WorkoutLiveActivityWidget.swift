@@ -71,7 +71,8 @@ private struct Digits: View {
             } else if let range = s.timerRange, s.status == .running || s.status == .countIn {
                 Text(timerInterval: range, countsDown: context.attributes.mode != .forTime || s.status == .countIn)
             } else {
-                Text(State.clock(s.frozenSeconds ?? 0))
+                // In the system timer text's own format, so a pause doesn't change the look.
+                Text(Duration.seconds(s.frozenSeconds ?? 0), format: .time(pattern: .minuteSecond))
             }
         }
         .font(.system(size: size, weight: .bold, design: .monospaced))
@@ -93,11 +94,14 @@ private struct PhaseLine: View {
             Text(title)
                 .font(.system(size: 13, weight: .bold, design: .monospaced))
                 .foregroundStyle(titleColor)
-            Text(detail)
-                .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                .foregroundStyle(DesignTokens.Common.Text.secondary(.dark))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+            // For Time without a cap has nothing to add to its title.
+            if detail != title {
+                Text(detail)
+                    .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(DesignTokens.Common.Text.secondary(.dark))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
         }
         .accessibilityElement(children: .combine)
         .id("\(s.status)-\(s.round)-\(s.isWork)-\(a.mode)")

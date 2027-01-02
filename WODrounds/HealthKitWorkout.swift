@@ -54,6 +54,31 @@ final class HealthKitWorkoutController {
         }
     }
 
+    private var configuration: HKWorkoutConfiguration {
+        let config = HKWorkoutConfiguration()
+        config.activityType = activityType
+        config.locationType = .indoor
+        return config
+    }
+
+    /// Call when the count-in starts. iOS 26+: a prepared session already keeps the app
+    /// running, so the workout starts on time when the phone is locked during the count-in.
+    /// Without it the app is suspended before there is a workout to keep it awake.
+    func prepareWorkout() {
+        guard #available(iOS 26.0, *), HKHealthStore.isHealthDataAvailable(),
+              session == nil, builder == nil, isAuthorized,
+              let prepared = try? HKWorkoutSession(healthStore: healthStore, configuration: configuration) else { return }
+        session = prepared
+        prepared.prepare()
+    }
+
+    /// Call when the count-in is cancelled: ends the prepared session, with nothing saved.
+    func cancelPreparedWorkout() {
+        guard builder == nil else { return }
+        if #available(iOS 26.0, *) { (session as? HKWorkoutSession)?.end() }
+        session = nil
+    }
+
     /// Call when the timer starts (after countdown). Begins collecting workout data.
     func startWorkout(startDate: Date) {
         guard HKHealthStore.isHealthDataAvailable(), builder == nil else { return }
@@ -61,11 +86,10 @@ final class HealthKitWorkoutController {
             print("[HealthKit] Not authorized — skipping workout save.")
             return
         }
-        let config = HKWorkoutConfiguration()
-        config.activityType = activityType
-        config.locationType = .indoor
+        let config = configuration
         let newBuilder: HKWorkoutBuilder
-        if #available(iOS 26.0, *), let workoutSession = try? HKWorkoutSession(healthStore: healthStore, configuration: config) {
+        if #available(iOS 26.0, *),
+           let workoutSession = session as? HKWorkoutSession ?? (try? HKWorkoutSession(healthStore: healthStore, configuration: config)) {
             session = workoutSession
             workoutSession.startActivity(with: startDate)
             newBuilder = workoutSession.associatedWorkoutBuilder()

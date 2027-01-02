@@ -110,6 +110,7 @@ final class WorkoutController: ObservableObject {
         HealthKitWorkoutController.shared.requestAuthorizationIfNeeded { _ in
             Task { @MainActor in
                 guard !self.isActive else { return }
+                HealthKitWorkoutController.shared.prepareWorkout()
                 self.countdownEndTime = Date().addingTimeInterval(Self.countInSeconds)
                 self.startTicker()
             }
@@ -120,6 +121,7 @@ final class WorkoutController: ObservableObject {
         defer { WorkoutLiveActivity.shared.refresh(self) }
         guard countdownEndTime != nil else { return }
         countdownEndTime = nil
+        HealthKitWorkoutController.shared.cancelPreparedWorkout()
         Haptics.light()
         stopTickerIfIdle()
     }
